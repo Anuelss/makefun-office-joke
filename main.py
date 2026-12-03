@@ -17,6 +17,10 @@ import os
 
 OUTPUT_PATH = "/output/entry.txt"
 
+# Bounty gate: the entry must be exactly one line of 1-200 characters.
+MIN_CHARS = 1
+MAX_CHARS = 200
+
 
 def joke() -> str:
     """The one-line office joke."""
@@ -27,9 +31,14 @@ def joke() -> str:
 
 
 def main() -> None:
+    line = joke()
+    if not (MIN_CHARS <= len(line) <= MAX_CHARS):
+        raise SystemExit(f"joke is {len(line)} chars, outside the 1-200 gate")
+    if "\n" in line or line != line.strip():
+        raise SystemExit("joke must be exactly one line with no surrounding whitespace")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(joke() + "\n")
+        f.write(line + "\n")
 
 
 if __name__ == "__main__":
